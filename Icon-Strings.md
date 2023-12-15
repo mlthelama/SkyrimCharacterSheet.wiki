@@ -1,3 +1,4 @@
+```
 av_absorb_chance
 av_alchemy
 av_alteration
@@ -48,4 +49,4 @@ av_twohanded
 av_unarmed
 av_weapon_speed_mult
 default_misc
-
+```
