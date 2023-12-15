@@ -25,9 +25,9 @@ In the following parts, keys written in **BOLD** are required and _ITALIC_ for o
       ]
     }
 
-* **key**: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/champion_data.h#L8)
-* **name**: can be a $whatever string or just a plain string. $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
-* **mod**: name of the modfile the quest can be read from (not overwritten, defined)
-* **quest_form**: the from id of the quest without the modindex
-* **quest_stage_favor**: the quest stage that needs to be completed to count the quest as done
-* _quest_stage_alternate_: if the quest has alternate endings but is also finished. This example, got the black star not the white star.
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/champion_data.h#L8)
+* **name** [string]: can be a $whatever string or just a plain string. $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
+* **quest_form** [string]: the from id of the quest without the modindex
+* **quest_stage_favor**[int array]: the quest stage that needs to be completed to count the quest as done 
+* _quest_stage_alternate_[int array]: if the quest has alternate endings but is also finished. This example, got the black star not the white star.
