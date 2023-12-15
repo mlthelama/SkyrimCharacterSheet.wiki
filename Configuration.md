@@ -70,7 +70,7 @@ I suggest to check custom files first with a [json lint](https://jsonlint.com/)
 * **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
 * **form_faction** [string]: the from id of the faction without the modindex
-* _rank_ [object array]: not required if the rank information is defined for the faction. In the following array ranks can be defined to set a name based on quests and stages
+* _rank_ [object array]: not required if the rank information is defined for the faction. In the following array ranks can be defined to set a name based on quests and stages. It checks object after object until there is nothing left to check or one check is not finished (quest not done)
 
 ### rank object
 the first entry is the default "rank" does not need a `quest` when the actor is in the faction 
@@ -84,4 +84,43 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 * **form_quest** [string]: the from id of the quest without the modindex
 * **stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done 
 
-## 
+## SkyrimCharacterSheet_Player
+
+    {
+      "key": "lockpicking_mod",
+      "display_name": "$ShowLockpickingMod",
+      "actor_value": 104,
+      "actor_value_handling": "single",
+      "ending": "%",
+      "icon_string": "av_lockpicking",
+      "overwrite_mod": "hand_to_hand",
+      "overwrite": {
+        "display_name": "$ShowHandToHandMod",
+        "icon_string": "av_unarmed"
+      },
+      "stats_column": "thief",
+      "stats_inventory_column": "effect",
+      "hide_value_when_zero": true
+    },
+
+### player object
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/player_data.h#L27)
+* **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **_actor_value_** [int or int array]: not required for defined key with a coded handling behind it. Required for custom configurations. Id can be taken from [here](https://github.com/CharmedBaryon/CommonLibSSE-NG/blob/main/include/RE/A/ActorValues.h)
+* _actor_value_handling_ [string]: `single`, `multiply`, `single_with_permanent`, `single_with_base`. Default `single`. All except `multiply` require `actor_value` to be [int]. `multiply` can work with a [int array]. It will read the given values and multiplies them [example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/config/SkyrimCharacterSheet_Player.json#L91)
+* _actor_value_source_ [string]: `standard`, `base`, `permanent`. Default `standard`. What value from the actor value should be read.
+* _result_handling_ [string]: `none`, `multiply`, `divide`, `add`. Default `none`. 
+* _result_handling_value_ [int]: configured value will be `result_handling` with the value we have read got from `actor_value`[example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/config/SkyrimCharacterSheet_Player.json#L91)
+* _ending_ [string]: string that should be append after the value 
+* _max_handling_ [string]: `none`, `armor`, `resistance` Default `none`. Build to add the game setting (`fMaxArmorRating` and `fPlayerMaxResistance`) and adds them after the value.
+* _icon_string_ [string]:
+* _overwrite_mod_ [string]:
+* _overwrite_ [object]:
+* **stats_column** [string]:
+* **stats_inventory_column** [string]:
+* _hide_value_when_zero_ [boolean]:
+
+
+### overwrite object
+* **display_name** [string]:
+* _icon_string_ [string]:
