@@ -12,7 +12,7 @@ In the following parts, keys written in **BOLD** are required and _ITALIC_ for o
 
 I suggest to check custom files first with a [json lint](https://jsonlint.com/) 
 
-## SkyrimCharacterSheet_Champion
+## Champion
 
     {
       "key": "azura",
@@ -35,7 +35,7 @@ I suggest to check custom files first with a [json lint](https://jsonlint.com/)
 * **quest_stage_favor**[int array]: the quest stage(s) that needs to be completed to count the quest as done 
 * _quest_stage_alternate_[int array]: if the quest has alternate endings but is also finished. This example, got the black star not the white star.
 
-## SkyrimCharacterSheet_Faction.json
+## Faction
 
     {
       "key": "dark_brotherhood",
@@ -84,7 +84,7 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 * **form_quest** [string]: the from id of the quest without the modindex
 * **stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done 
 
-## SkyrimCharacterSheet_Player
+## Player
 
     {
       "key": "lockpicking_mod",
