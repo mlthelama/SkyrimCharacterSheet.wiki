@@ -80,8 +80,8 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 * _quest_ [object]: information about the quest that needs to be finished for the rank to set
 
 ### quest object
-**mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
-**form_quest** [string]: the from id of the quest without the modindex
-**stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done 
+* **mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
+* **form_quest** [string]: the from id of the quest without the modindex
+* **stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done 
 
 ## 
