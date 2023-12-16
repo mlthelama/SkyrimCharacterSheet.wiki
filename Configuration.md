@@ -174,7 +174,7 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 * **form_quest** [string]: the from id of the quest without the modindex
 * **stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done
 
-## bypass_quest object
+### bypass_quest object
 * **bypass_quest_mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
 * **bypass_quest_form** [string]: the from id of the quest without the modindex
 * **bypass_quest_stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done
