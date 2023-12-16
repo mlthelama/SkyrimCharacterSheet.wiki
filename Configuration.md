@@ -113,14 +113,13 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 * _result_handling_value_ [int]: configured value will be `result_handling` with the value we have read got from `actor_value`[example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/config/SkyrimCharacterSheet_Player.json#L91)
 * _ending_ [string]: string that should be append after the value 
 * _max_handling_ [string]: `none`, `armor`, `resistance` Default `none`. Build to add the game setting (`fMaxArmorRating` and `fPlayerMaxResistance`) and adds them after the value.
-* _icon_string_ [string]:
-* _overwrite_mod_ [string]:
-* _overwrite_ [object]:
-* **stats_column** [string]:
-* **stats_inventory_column** [string]:
-* _hide_value_when_zero_ [boolean]:
-
+* _icon_string_ [string]: Defined Values can be found [here](https://github.com/mlthelama/SkyrimCharacterSheet/wiki/Icon-Strings) and the flash file can be found [here](https://github.com/mlthelama/skyui/blob/master/src/Resources/icons_item_psychosteve_merged.fla)
+* _overwrite_mod_ [string]: mod that needs to be activated for the `overwrite` object to trigger. accepted values `none`, `hand_to_hand`. Default `none`
+* _overwrite_ [object]: object that can overwrite name and icon for this value if the mod is active
+* **stats_column** [string]: `none`, `player`, `defence`, `attack`, `magic`, `warrior`, `thief`, `special`. `special` is used for values that have a fixed position by me like the character name. `none` just disables the value and will be skipped. the other value are the columns from left to right.
+* **stats_inventory_column** [string]: same as `stats_column` just for a different screen (inside the inventory menu). `none`, `equip`, `armor`, `weapon`, `effect`. `equip`, as of the writing, is only used to display the equipment and the slot a part takes.
+* _hide_value_when_zero_ [boolean]: Default false. If set to true if a value returns 0. It will not be displayed.
 
 ### overwrite object
-* **display_name** [string]:
-* _icon_string_ [string]:
+* **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* _icon_string_ [string]: Defined Values can be found [here](https://github.com/mlthelama/SkyrimCharacterSheet/wiki/Icon-Strings) and the flash file can be found [here](https://github.com/mlthelama/skyui/blob/master/src/Resources/icons_item_psychosteve_merged.fla)
