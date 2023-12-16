@@ -123,3 +123,37 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 ### overwrite object
 * **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * _icon_string_ [string]: Defined Values can be found [here](https://github.com/mlthelama/SkyrimCharacterSheet/wiki/Icon-Strings) and the flash file can be found [here](https://github.com/mlthelama/skyui/blob/master/src/Resources/icons_item_psychosteve_merged.fla)
+
+## Thane
+
+    {
+      "key": "whiterun",
+      "name": "$ShowWhiterun",
+      "thane_name": "$ShowThaneOfWhiterun",
+      "quest_mod": "Skyrim.esm",
+      "quest_form": "0x000A2C9E",
+      "quest_stage": [
+        25
+      ],
+      "crime_faction_mod": "Skyrim.esm",
+      "crime_faction_form": "0x000267EA",
+      "pre_quest": [
+        {
+          "mod": "Skyrim.esm",
+          "form_quest": "0x00096E71",
+          "stages": [
+            9000,
+            9999
+          ]
+        }
+      ],
+      "bypass_quest": {
+        "bypass_quest_mod": "Skyrim.esm",
+        "bypass_quest_form": "0x0002610C",
+        "bypass_quest_stages": [
+          160
+        ]
+      }
+    }
+
+### thane object
