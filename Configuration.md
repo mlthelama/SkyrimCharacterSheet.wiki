@@ -3,7 +3,7 @@
 The configuration files in the source are [here](https://github.com/mlthelama/SkyrimCharacterSheet/tree/dev/config)
 
 `SkyrimCharacterSheet_Champion.json`, `SkyrimCharacterSheet_Faction.json`, `SkyrimCharacterSheet_Player.json` and `SkyrimCharacterSheet_Thane.json`
-support additional configuration. For Example SkyrimCharacterSheet_Champion.json will be read, but if there is a SkyrimCharacterSheet_Champion_Nazeem.json
+support additional configuration. For Example `SkyrimCharacterSheet_Champion.json` will be read, but if there is a `SkyrimCharacterSheet_Champion_Nazeem.jso`n
 the configuration will be appended to the already read. It will not be overwritten.
 
 `SkyrimCharacterSheet_Keys.json` and `SkyrimCharacterSheet_Menu.json` do NOT support additional files as configuration.
