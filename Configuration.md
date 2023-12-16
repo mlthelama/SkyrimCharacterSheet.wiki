@@ -157,3 +157,24 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
     }
 
 ### thane object
+
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/thane_data.h#L20)
+* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **thane_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **quest_mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
+* **quest_form** [string]: the from id of the quest without the modindex
+* **quest_stage** [int array]: the quest stage(s) that needs to be completed to count the quest as done
+* **crime_faction_mod** [string]: _currently the bounty or the value is shown on the UI._ name of the modfile the quest can be read from (not overwritten, defined)
+* **crime_faction_form** [string]: _currently the bounty or the value is shown on the UI._ he from id of the faction without the modindex
+* _pre_quest_ [object]: quest that needs to be finished before the normal one can be started.
+* _bypass_quest_ [object]: quest that can bypass the way to become a thane
+
+### pre_quest object
+* **mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
+* **form_quest** [string]: the from id of the quest without the modindex
+* **stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done
+
+## bypass_quest object
+* **bypass_quest_mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
+* **bypass_quest_form** [string]: the from id of the quest without the modindex
+* **bypass_quest_stages** [int array]: the quest stage(s) that needs to be completed to count the quest as done
