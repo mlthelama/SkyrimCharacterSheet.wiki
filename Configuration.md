@@ -1,6 +1,6 @@
 # General
 
-The configuration files in the source are [here](https://github.com/mlthelama/SkyrimCharacterSheet/tree/main/config)
+The configuration files in the source are [here](https://github.com/mlthelama/SkyrimCharacterSheet/tree/main/config). Releases are [here](https://github.com/mlthelama/SkyrimCharacterSheet/releases)
 
 `SkyrimCharacterSheet_Champion.json`, `SkyrimCharacterSheet_Faction.json`, `SkyrimCharacterSheet_Player.json` and `SkyrimCharacterSheet_Thane.json`
 support additional configuration. For Example `SkyrimCharacterSheet_Champion.json` will be read, but if there is a `SkyrimCharacterSheet_Champion_Nazeem.json`
