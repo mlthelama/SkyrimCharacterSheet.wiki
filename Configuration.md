@@ -206,7 +206,7 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 
 * **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/src/setting/data/thane_data.h#L20)
 * **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
-* **thane_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **thane_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **quest_mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
 * **quest_form** [string]: the from id of the quest without the modindex
 * **quest_stage** [int array]: the quest stage(s) that needs to be completed to count the quest as done
