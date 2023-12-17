@@ -12,6 +12,52 @@ In the following parts, keys written in **BOLD** are required and _ITALIC_ for o
 
 I suggest to check custom files first with a [json lint](https://jsonlint.com/) 
 
+## Input ("Basic" Configuration)
+```
+﻿{
+  "debug": false,
+  "stat": {
+    "open_key_combination": [22],
+    "close_key_combination": [22],
+    "page_next_keys": [
+      32,
+      205,
+      77,
+      274
+    ],
+    "page_previous_keys": [
+      30,
+      203,
+      75,
+      270
+    ],
+    "pause_game": true
+  },
+  "inventory": {
+    "open_key_combination": [11],
+    "close_key_combination": [11],
+    "enabled": true,
+    "auto_show_inventory": true,
+    "auto_show_magic": false
+  }
+}
+```
+* **debug** [boolean]: Default `false`. Enable for debug log information, useful for analyzing errors or reporting errors.
+
+### Stat and Faction Menu
+* **open_key_combination** [int array]: Key(s) that need to be down to open the Menu
+* **close_key_combination** [int array]: Key(s) that need to be down to close the Menu (can be the same as `open_key_combination`)
+* **page_next_keys** [int array]: Only checked if one of the menus is open. Each of those keys will go to the next menu if pressed. Currently configured D, Arrow Right, Numpad 6 and Controller DPad Right
+* **page_previous_keys** [int array]: Only checked if one of the menus is open. Each of those keys will go to the previous menu if pressed. Currently configured A, Arrow Left, Numpad 4 and Controller DPad Left
+* **pause_game** [boolean]: Default `true`. If the menu is open, the game is considered as paused. (skyrim souls dll will be detected automatically and the menus will be not pause the game)
+
+### Inventory Stat Menu
+* **open_key_combination** [int array]: 
+* **close_key_combination** [int array]: 
+* **enabled** [bool]: 
+* **auto_show_inventory** [bool]: 
+* **auto_show_magic** [bool]: 
+
 ## Champion
 
     {
