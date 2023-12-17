@@ -52,11 +52,11 @@ I suggest to check custom files first with a [json lint](https://jsonlint.com/)
 * **pause_game** [boolean]: Default `true`. If the menu is open, the game is considered as paused. (skyrim souls dll will be detected automatically and the menus will be not pause the game)
 
 ### Inventory Stat Menu
-* **open_key_combination** [int array]: 
-* **close_key_combination** [int array]: 
-* **enabled** [bool]: 
-* **auto_show_inventory** [bool]: 
-* **auto_show_magic** [bool]: 
+* **open_key_combination** [int array]: Key(s) that need to be down to open the Menu inside the Inventory Menu
+* **close_key_combination** [int array]: Key(s) that need to be down to close the Menu inside the Inventory Menu (can be the same as `open_key_combination`)
+* **enabled** [bool]: Default `true`. If the menu is enabled and registered
+* **auto_show_inventory** [bool]: Default `false`. If the menu should open with the inventory menu
+* **auto_show_magic** [bool]:  Default `false`. If the menu should open with the magic menu
 
 ## Champion
 
@@ -74,8 +74,8 @@ I suggest to check custom files first with a [json lint](https://jsonlint.com/)
     }
 
 ### champion object
-* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/champion_data.h#L8)
-* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/src/setting/data/champion_data.h#L8)
+* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
 * **quest_form** [string]: the from id of the quest without the modindex
 * **quest_stage_favor**[int array]: the quest stage(s) that needs to be completed to count the quest as done 
@@ -112,8 +112,8 @@ I suggest to check custom files first with a [json lint](https://jsonlint.com/)
 
 
 ### faction object
-* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/faction_data.h#L21)
-* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/src/setting/data/faction_data.h#L21)
+* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
 * **form_faction** [string]: the from id of the faction without the modindex
 * _rank_ [object array]: not required if the rank information is defined for the faction. In the following array ranks can be defined to set a name based on quests and stages. It checks object after object until there is nothing left to check or one check is not finished (quest not done)
@@ -122,7 +122,7 @@ I suggest to check custom files first with a [json lint](https://jsonlint.com/)
 the first entry is the default "rank" does not need a `quest` when the actor is in the faction 
 
 * **key** [string]: can be freely chosen. I suggest an easy name, like in the examples
-* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * _quest_ [object]: information about the quest that needs to be finished for the rank to set
 
 ### quest object
@@ -150,13 +150,13 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
     },
 
 ### player object
-* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/player_data.h#L27)
-* **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/src/setting/data/player_data.h#L27)
+* **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **_actor_value_** [int or int array]: not required for defined key with a coded handling behind it. Required for custom configurations. Id can be taken from [here](https://github.com/CharmedBaryon/CommonLibSSE-NG/blob/main/include/RE/A/ActorValues.h)
-* _actor_value_handling_ [string]: `single`, `multiply`, `single_with_permanent`, `single_with_base`. Default `single`. All except `multiply` require `actor_value` to be [int]. `multiply` can work with a [int array]. It will read the given values and multiplies them [example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/config/SkyrimCharacterSheet_Player.json#L91)
+* _actor_value_handling_ [string]: `single`, `multiply`, `single_with_permanent`, `single_with_base`. Default `single`. All except `multiply` require `actor_value` to be [int]. `multiply` can work with a [int array]. It will read the given values and multiplies them [example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/config/SkyrimCharacterSheet_Player.json#L91)
 * _actor_value_source_ [string]: `standard`, `base`, `permanent`. Default `standard`. What value from the actor value should be read.
 * _result_handling_ [string]: `none`, `multiply`, `divide`, `add`. Default `none`. 
-* _result_handling_value_ [int]: configured value will be `result_handling` with the value we have read got from `actor_value`[example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/config/SkyrimCharacterSheet_Player.json#L91)
+* _result_handling_value_ [int]: configured value will be `result_handling` with the value we have read got from `actor_value`[example](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/config/SkyrimCharacterSheet_Player.json#L91)
 * _ending_ [string]: string that should be append after the value 
 * _max_handling_ [string]: `none`, `armor`, `resistance` Default `none`. Build to add the game setting (`fMaxArmorRating` and `fPlayerMaxResistance`) and adds them after the value.
 * _icon_string_ [string]: Defined Values can be found [here](https://github.com/mlthelama/SkyrimCharacterSheet/wiki/Icon-Strings) and the flash file can be found [here](https://github.com/mlthelama/skyui/blob/master/src/Resources/icons_item_psychosteve_merged.fla)
@@ -167,7 +167,7 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 * _hide_value_when_zero_ [boolean]: Default false. If set to true if a value returns 0. It will not be displayed.
 
 ### overwrite object
-* **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **display_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * _icon_string_ [string]: Defined Values can be found [here](https://github.com/mlthelama/SkyrimCharacterSheet/wiki/Icon-Strings) and the flash file can be found [here](https://github.com/mlthelama/skyui/blob/master/src/Resources/icons_item_psychosteve_merged.fla)
 
 ## Thane
@@ -204,8 +204,8 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 
 ### thane object
 
-* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/src/setting/data/thane_data.h#L20)
-* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
+* **key** [string]: used for internal handling, will be translated to the correct enum if the name matches. for custom it can be freely chosen, except [those](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/src/setting/data/thane_data.h#L20)
+* **name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/main/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **thane_name** [string]: can be just a plain string or $whatever it will require an entry in [translation file](https://github.com/mlthelama/SkyrimCharacterSheet/blob/dev/swf/Translations/SkyrimCharacterSheet_english.txt) (beware of the used format in that file)
 * **quest_mod** [string]: name of the modfile the quest can be read from (not overwritten, defined)
 * **quest_form** [string]: the from id of the quest without the modindex
