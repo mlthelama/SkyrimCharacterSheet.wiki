@@ -13,6 +13,8 @@ In the following parts, keys written in **BOLD** are required and _ITALIC_ for o
 I suggest to check custom files first with a [json lint](https://jsonlint.com/) 
 
 ## Input ("Basic" Configuration)
+
+check [here](https://wiki.nexusmods.com/index.php/DirectX_Scancodes_And_How_To_Use_Them) for dxscancodes for the key configuration
 ```
 ﻿{
   "debug": false,
