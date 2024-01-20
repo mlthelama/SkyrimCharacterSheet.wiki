@@ -6,7 +6,7 @@ The configuration files in the source are [here](https://github.com/mlthelama/Sk
 support additional configuration. For Example `SkyrimCharacterSheet_Champion.json` will be read, but if there is a `SkyrimCharacterSheet_Champion_Nazeem.json`
 the configuration will be appended to the already read. It will not be overwritten.
 
-`SkyrimCharacterSheet_Input.json`, `SkyrimCharacterSheet_Keys.json` and `SkyrimCharacterSheet_Menu.json` do NOT support additional files as configuration.
+`SkyrimCharacterSheet_Input.json`, `SkyrimCharacterSheet_Keys.json`, `SkyrimCharacterSheet_Menu.json` and `SkyrimCharacterSheet_ModDetection.json` do NOT support additional files as configuration.
 
 In the following parts, keys written in **BOLD** are required and _ITALIC_ for optional.
 
