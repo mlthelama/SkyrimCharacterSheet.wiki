@@ -237,3 +237,20 @@ the first entry is the default "rank" does not need a `quest` when the actor is 
 
 
 ## Mod Detection 
+```
+﻿{
+  "armor_rating_rescaled_remake": true,
+  "hand_to_hand": true,
+  "skyrim_unbound": true,
+  "skyrim_souls": true,
+  "blade_and_blunt": true,
+  "wait_menu_redirected": true
+}
+```
+setting one of the following values to false, will block the mod from be detected
+* **armor_rating_rescaled_remake** [boolean]: default `true`
+* **hand_to_hand** [boolean]: default `true`
+* **skyrim_unbound** [boolean]: default `true`
+* **skyrim_souls** [boolean]: default `true`
+* **blade_and_blunt** [boolean]: default `true`
+* **wait_menu_redirected** [boolean]: default `true`
