@@ -18,30 +18,36 @@ check [here](https://wiki.nexusmods.com/index.php/DirectX_Scancodes_And_How_To_U
 ```
 ﻿{
   "debug": false,
-  "stat": {
-    "open_key_combination": [22],
-    "close_key_combination": [22],
-    "page_next_keys": [
-      32,
-      205,
-      77,
-      274
-    ],
-    "page_previous_keys": [
-      30,
-      203,
-      75,
-      270
-    ],
-    "pause_game": true
-  },
-  "inventory": {
-    "open_key_combination": [11],
-    "close_key_combination": [11],
-    "enabled": true,
-    "auto_show_inventory": true,
-    "auto_show_magic": false
-  }
+  "open_key_combination": [
+    22
+  ],
+  "close_key_combination": [
+    22
+  ],
+  "page_next_keys": [
+    32,
+    205,
+    77,
+    274
+  ],
+  "page_previous_keys": [
+    30,
+    203,
+    75,
+    270
+  ],
+  "pause_game": true,
+  "tween_menu_only": false,
+  "ignore_input_menu": ["CustomMenu"],
+  "inventory_open_key_combination": [
+    11
+  ],
+  "inventory_close_key_combination": [
+    11
+  ],
+  "inventory_enabled": true,
+  "inventory_auto_show_inventory": true,
+  "inventory_auto_show_magic": false
 }
 ```
 * **debug** [boolean]: Default `false`. Enable for debug log information, useful for analyzing errors or reporting errors.
@@ -52,13 +58,15 @@ check [here](https://wiki.nexusmods.com/index.php/DirectX_Scancodes_And_How_To_U
 * **page_next_keys** [int array]: Only checked if one of the menus is open. Each of those keys will go to the next menu if pressed. Currently configured D, Arrow Right, Numpad 6 and Controller DPad Right
 * **page_previous_keys** [int array]: Only checked if one of the menus is open. Each of those keys will go to the previous menu if pressed. Currently configured A, Arrow Left, Numpad 4 and Controller DPad Left
 * **pause_game** [boolean]: Default `true`. If the menu is open, the game is considered as paused. (skyrim souls dll will be detected automatically and the menus will be not pause the game)
+* **tween_menu_only** [boolean]: Default `false`. Enables the mod only to take input if the tween menu is open. It also adds a small hint menu to display the first bound key and the name of the window. If [wait menu redirected ](https://www.nexusmods.com/skyrimspecialedition/mods/88507) has been detected the key for it and the name will be displayed as well
+* **ignore_input_menu** [string array]: menu names that well block the input for the the mods men. for example if additemmenu search bar is open.
 
 ### Inventory Stat Menu
-* **open_key_combination** [int array]: Key(s) that need to be down to open the Menu inside the Inventory Menu
-* **close_key_combination** [int array]: Key(s) that need to be down to close the Menu inside the Inventory Menu (can be the same as `open_key_combination`)
-* **enabled** [bool]: Default `true`. If the menu is enabled and registered
-* **auto_show_inventory** [bool]: Default `false`. If the menu should open with the inventory menu
-* **auto_show_magic** [bool]:  Default `false`. If the menu should open with the magic menu
+* **inventory_open_key_combination** [int array]: Key(s) that need to be down to open the Menu inside the Inventory Menu
+* **inventory_close_key_combination** [int array]: Key(s) that need to be down to close the Menu inside the Inventory Menu (can be the same as `open_key_combination`)
+* **inventory_enabled** [bool]: Default `true`. If the menu is enabled and registered
+* **inventory_auto_show_inventory** [bool]: Default `false`. If the menu should open with the inventory menu
+* **inventory_auto_show_magic** [bool]:  Default `false`. If the menu should open with the magic menu
 
 ## Champion
 
